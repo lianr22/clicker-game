@@ -1,52 +1,64 @@
 <!DOCTYPE html>
 <html>
-<body style="background:black;color:white;text-align:center;font-family:Arial;">
+<head>
+
+<meta name="google-site-verification" content="TU CODIGO AQUI" />
+
+<title>Click Test</title>
+
+</head>
+
+<body style="background:radial-gradient(circle,#000,#111,#000);color:white;text-align:center;font-family:Arial;">
 
 <h1>Click Test 🔥</h1>
 
 <p>Elige tiempo:</p>
-<button onclick="start(10)">10s</button>
-<button onclick="start(15)">15s</button>
-<button onclick="start(20)">20s</button>
-<button onclick="start(50)">50s</button>
-<button onclick="start(100)">100s</button>
+
+<button onclick="start(10)" style="margin:5px;">10s</button>
+<button onclick="start(15)" style="margin:5px;">15s</button>
+<button onclick="start(20)" style="margin:5px;">20s</button>
+<button onclick="start(50)" style="margin:5px;">50s</button>
+<button onclick="start(100)" style="margin:5px;">100s</button>
 
 <h2 id="t">Tiempo: -</h2>
 <h2 id="c">Clicks: 0</h2>
 
-<button onclick="clicker()" style="font-size:20px;padding:10px;">CLICK</button>
+<button onclick="clicker()" 
+style="font-size:25px;padding:15px;margin-top:20px;background:#222;color:white;border:2px solid white;cursor:pointer;">
+CLICK
+</button>
 
 <script>
-let clicks=0;
-let time=0;
+let clicks = 0;
+let time = 0;
 let interval;
-let running=false;
+let running = false;
 
 function start(s){
-  clicks=0;
-  time=s;
-  document.getElementById("c").innerText="Clicks: 0";
-  document.getElementById("t").innerText="Tiempo: "+time;
+  clicks = 0;
+  time = s;
+  document.getElementById("c").innerText = "Clicks: 0";
+  document.getElementById("t").innerText = "Tiempo: " + time;
 
   clearInterval(interval);
-  running=true;
+  running = true;
 
-  interval=setInterval(()=>{
+  interval = setInterval(() => {
     time--;
-    document.getElementById("t").innerText="Tiempo: "+time;
+    document.getElementById("t").innerText = "Tiempo: " + time;
 
-    if(time<=0){
+    if(time <= 0){
       clearInterval(interval);
-      running=false;
-      alert("Se acabó ⏱️ Tus clicks: "+clicks);
+      running = false;
+      alert("Se acabó ⏱️ Tus clicks: " + clicks);
     }
-  },1000);
+  }, 1000);
 }
 
 function clicker(){
   if(!running) return;
   clicks++;
-  document.getElementById("c").innerText="Clicks: "+clicks;
+  document.getElementById("c").innerText = "Clicks: " + clicks;
 }
 </script>
 
